@@ -93,8 +93,8 @@ Final_Musaid/
 ### Clone the repository
 
 ```powershell
-git clone <repository-url>
-cd Final_Musaid
+git clone https://github.com/RanimTayseer/Musaid.git
+cd Musaid
 ```
 
 Replace `<repository-url>` with the actual repository URL.
