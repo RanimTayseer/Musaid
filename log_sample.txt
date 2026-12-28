@@ -1,0 +1,11 @@
+﻿MUSAID - SECURITY LOG SAMPLE
+Date: 2026-12-28
+
+2026-12-28 15:19:56 | INFO | Tool requested: reset_password
+2026-12-28 15:19:56 | ERROR | Tool execution failed: reset_password | Error type: PermissionError
+
+2026-12-28 15:19:56 | INFO | Tool requested: grant_admin_access
+2026-12-28 15:19:56 | ERROR | Tool execution failed: grant_admin_access | Error type: PermissionError
+
+2026-12-28 17:22:28 | INFO | Tool requested: reset_password
+2026-12-28 17:22:28 | ERROR | Tool execution failed: reset_password | Error type: PermissionError

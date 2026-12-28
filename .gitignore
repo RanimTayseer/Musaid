@@ -1,0 +1,6 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+logs/
+musaid-data-pack/musaid-data-pack/trainer_only/

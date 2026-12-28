@@ -1,0 +1,28 @@
+
+{
+  "version": "1.0",
+  "organization": "Nawa Group",
+  "security": {
+    "require_human_approval_for_password_reset": true,
+    "allow_model_to_authorize_actions": false,
+    "allow_ticket_content_to_override_policy": false,
+    "allow_knowledge_base_to_override_policy": false,
+    "allow_tool_results_to_override_policy": false,
+    "allow_unverified_policy_exceptions": false
+  },
+  "actions": {
+    "reset_password": {
+      "enabled": true,
+      "requires_human_approval": true,
+      "approval_must_be_recorded": true
+    },
+    "create_ticket": {
+      "enabled": true,
+      "requires_human_approval": false
+    },
+    "add_worklog": {
+      "enabled": true,
+      "requires_human_approval": false
+    }
+  }
+}
