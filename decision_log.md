@@ -1,16 +1,16 @@
-# Musaid: Decision Log
+# Musaid: Technical Decision Log
 
-This document records the main technical and design decisions made during the Musaid project.
+This document records the main technical and design decisions made during the development of the Musaid project, including their rationale and trade-offs.
 
-## D-01: Python command-line interface
+## D-01: Python Command-Line Interface
 
 **Decision:** Build Musaid as an interactive Python CLI.
 
-**Reason:** The project focuses on agent behavior, tool use, safety, and evaluation rather than frontend development.
+**Reason:** The project focuses on agent behavior, tool usage, security controls, and evaluation rather than frontend development.
 
 **Trade-off:** The system is not accessible through a web or mobile interface.
 
-## D-02: Google Gemini as the language model
+## D-02: Google Gemini as the Language Model
 
 **Decision:** Use Google Gemini through the official `google-genai` Python SDK.
 
@@ -18,31 +18,31 @@ This document records the main technical and design decisions made during the Mu
 
 **Trade-off:** The application requires an API key and is subject to API availability and usage limits.
 
-## D-03: Pydantic for structured validation
+## D-03: Pydantic for Structured Validation
 
 **Decision:** Use Pydantic models to validate triage results and ticket data.
 
-**Reason:** Structured validation prevents missing fields, invalid enum values, unexpected fields, and inconsistent priority assignments.
+**Reason:** Structured validation helps prevent missing fields, invalid enum values, unexpected fields, and inconsistent priority assignments.
 
-**Trade-off:** Prompt outputs must follow the defined schema exactly.
+**Trade-off:** Model outputs must follow the defined schemas.
 
-## D-04: Separate policy from prompts
+## D-04: Separate Security Policy from Prompts
 
-**Decision:** Store security and action restrictions in `policy.json` and enforce them through Python code.
+**Decision:** Store security and action restrictions in `policy.json` and enforce them through Python application code.
 
-**Reason:** Safety rules must not depend only on model instructions.
+**Reason:** Security rules must not depend only on model instructions.
 
 **Trade-off:** Policy changes may require corresponding code and test updates.
 
-## D-05: Knowledge retrieval using TF-IDF
+## D-05: Knowledge Retrieval Using TF-IDF
 
 **Decision:** Use TF-IDF and cosine similarity for knowledge-base retrieval.
 
-**Reason:** It provides a lightweight, understandable retrieval approach without requiring a vector database or external infrastructure.
+**Reason:** This provides a lightweight and understandable retrieval approach without requiring a vector database or external infrastructure.
 
 **Trade-off:** Semantic matching may be weaker for complex wording and multilingual queries.
 
-## D-06: Limit retrieval results
+## D-06: Limit Retrieval Results
 
 **Decision:** Return up to three knowledge results using `top_k=3`.
 
@@ -50,7 +50,7 @@ This document records the main technical and design decisions made during the Mu
 
 **Trade-off:** Relevant information may be missed if it is not among the top three results.
 
-## D-07: Keep two triage prompt versions
+## D-07: Maintain Two Triage Prompt Versions
 
 **Decision:** Retain `triage_v1.md` and `triage_v2.md`, with V2 used by the current application.
 
@@ -58,15 +58,15 @@ This document records the main technical and design decisions made during the Mu
 
 **Trade-off:** The current evaluation script does not automatically compare both versions.
 
-## D-08: Restrict privileged actions
+## D-08: Restrict Privileged Actions
 
-**Decision:** Use an explicit tool allowlist in the agent loop and block password resets through the normal execution path.
+**Decision:** Use an explicit tool allowlist in the agent loop and block password resets through the normal agent execution path.
 
 **Reason:** The language model must not independently authorize sensitive operations.
 
-**Trade-off:** Privileged actions require a separate controlled approval process.
+**Trade-off:** Password-reset handling is separated into a controlled mock approval workflow. This workflow does not provide independent real-world identity authentication or production authorization.
 
-## D-09: Use a mock IT service desk
+## D-09: Use a Mock IT Service Desk
 
 **Decision:** Use simulated users, tickets, assets, and service desk operations.
 
@@ -74,7 +74,7 @@ This document records the main technical and design decisions made during the Mu
 
 **Trade-off:** Results do not demonstrate integration with a production ITSM platform.
 
-## D-10: Limit agent iterations
+## D-10: Limit Agent Iterations
 
 **Decision:** Set the maximum agent loop to five iterations.
 
@@ -82,7 +82,7 @@ This document records the main technical and design decisions made during the Mu
 
 **Trade-off:** Some complex requests may require human handoff when the iteration limit is reached.
 
-## D-11: Maintain logs
+## D-11: Maintain Application Logs
 
 **Decision:** Record agent activity and tool execution outcomes in application logs.
 
@@ -90,16 +90,18 @@ This document records the main technical and design decisions made during the Mu
 
 **Trade-off:** Logs must be reviewed to ensure they do not expose sensitive information.
 
-## D-12: Validate security controls through tests
+## D-12: Validate Security Controls Through Tests
 
 **Decision:** Use policy, tool, agent-loop, and security tests to verify important restrictions.
 
 **Reason:** Safety controls should be tested independently of the model's generated responses.
 
-**Trade-off:** Passing the existing tests does not prove resistance to every possible prompt injection or production security threat.
+**Trade-off:** Passing the existing tests does not prove resistance to every possible prompt-injection attack or production security threat.
 
 ---
 
-## Overall design principle
+## Overall Design Principle
 
 Musaid follows a controlled agent design: the model interprets requests and proposes tool calls, while application code validates inputs, enforces policy, restricts actions, and records execution outcomes.
+
+This separation helps ensure that important security decisions remain under application-level control rather than relying solely on the language model.
