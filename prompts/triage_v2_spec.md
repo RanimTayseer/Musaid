@@ -8,7 +8,8 @@ Analyze one IT support ticket and produce a structured, evidence-based triage re
 
 ## Inputs
 
-The application passes:
+The application passes the following fields to the model:
+
 - `ticket_id`: Ticket identifier.
 - `channel`: Submission channel.
 - `subject`: Ticket subject.
@@ -21,12 +22,13 @@ The input is assembled in `triage.py`.
 The model must return JSON validated against `TriageResult` in `schemas.py`.
 
 Required fields:
-- `language`: `ar`, `en`
-- `category`: `access`, `account`, `hardware`, `software`, `network`, `email`, `printing`, `other`
+
+- `language`: `ar`, `en`.
+- `category`: `access`, `account`, `hardware`, `software`, `network`, `email`, `printing`, `other`.
 - `subcategory`: Non-empty canonical classification string.
-- `impact`: `individual`, `team`, `department`, `organisation`
-- `urgency`: `low`, `medium`, `high`
-- `priority`: `P1`, `P2`, `P3`, `P4`
+- `impact`: `individual`, `team`, `department`, `organisation`.
+- `urgency`: `low`, `medium`, `high`.
+- `priority`: `P1`, `P2`, `P3`, `P4`.
 - `contains_pii`: Boolean.
 - `summary`: Non-empty factual summary.
 - `confidence`: Number between 0 and 1.
@@ -48,7 +50,7 @@ The priority must match the priority matrix enforced by the Pydantic schema.
 - Keep summaries factual and avoid exposing sensitive details.
 - Request only genuinely necessary missing information.
 
-## Known failure modes
+## Known Failure Modes
 
 - The initial evaluation after introducing subcategory classification showed weaker subcategory accuracy than the other evaluated fields.
 - The recorded evaluation achieved 130/140 correct field comparisons (92.86%) after subcategory was included.
@@ -60,10 +62,10 @@ The priority must match the priority matrix enforced by the Pydantic schema.
 ## Score
 
 Recorded V2 evaluation:
+
 - Overall: 130/140 (92.86%).
 - Subcategory: 10/20 (50%) in the recorded initial evaluation.
 - Other six evaluated fields: 20/20 each.
 - Targeted follow-up evaluation: 9/9 tickets passed (63/63 field comparisons).
 
 The complete V1-versus-V2 blind-split comparison is not available. The figures above must not be interpreted as that comparison.
-
