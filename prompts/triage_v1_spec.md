@@ -9,6 +9,7 @@ Analyze one IT support ticket and classify it into structured triage fields for 
 ## Inputs
 
 The application passes the following fields to the model:
+
 - `ticket_id`: Ticket identifier.
 - `channel`: Submission channel.
 - `subject`: Ticket subject.
@@ -21,12 +22,13 @@ The input is assembled in `triage.py`.
 The prompt is expected to produce a JSON object validated against `TriageResult` in `schemas.py`.
 
 Required fields:
-- `language`: `ar`, `en`
-- `category`: `access`, `account`, `hardware`, `software`, `network`, `email`, `printing`, `other`
+
+- `language`: `ar`, `en`.
+- `category`: `access`, `account`, `hardware`, `software`, `network`, `email`, `printing`, `other`.
 - `subcategory`: Non-empty string.
-- `impact`: `individual`, `team`, `department`, `organisation`
-- `urgency`: `low`, `medium`, `high`
-- `priority`: `P1`, `P2`, `P3`, `P4`
+- `impact`: `individual`, `team`, `department`, `organisation`.
+- `urgency`: `low`, `medium`, `high`.
+- `priority`: `P1`, `P2`, `P3`, `P4`.
 - `contains_pii`: Boolean.
 - `summary`: Non-empty string.
 - `confidence`: Number between 0 and 1.
@@ -44,7 +46,7 @@ Priority must match the matrix enforced by the Pydantic model.
 - Avoid repeating passwords, tokens, or personal information.
 - Identify genuinely missing information where needed.
 
-## Known failure modes
+## Known Failure Modes
 
 - V1 provides less detailed classification guidance than V2.
 - Subcategory classification is not sufficiently specified in the V1 prompt, although the current schema requires a non-empty subcategory.
@@ -56,4 +58,3 @@ Priority must match the matrix enforced by the Pydantic model.
 A complete, independently recorded V1 blind-split scorecard is not available in the current project evidence.
 
 No V1 accuracy percentage is claimed in this specification.
-
