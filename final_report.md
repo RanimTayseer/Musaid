@@ -20,12 +20,14 @@ The agent loop has a maximum of five iterations. The project runs as an interact
 
 ### 2.1 Dataset Validation
 
-- Tickets validated successfully: 25.
-- Open tickets: 20.
-- Blind tickets: 5.
-- Invalid tickets: 0.
+The data pack integrity check completed successfully and confirmed the presence of:
 
-**Result:** All 25 tickets passed validation.
+- 20 open tickets.
+- 5 blind-split tickets.
+- 40 synthetic users.
+- 25 knowledge articles.
+
+**Result:** The data pack integrity check completed successfully. This confirms the expected dataset structure and contents, not model accuracy on the blind-split tickets.
 
 ### 2.2 Triage Evaluation
 
